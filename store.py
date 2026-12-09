@@ -1,4 +1,5 @@
 class Store:
+    """Class representing a store"""
     def __init__(self, products):
         self.products = products
 
@@ -22,7 +23,7 @@ class Store:
         return [product for product in self.products if product.is_active]
 
     @staticmethod
-    def order(self, shopping_list):
+    def order(shopping_list):
         """Orders shopping list"""
         total_price = 0
         for product, quantity in shopping_list:

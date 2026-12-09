@@ -1,4 +1,5 @@
 class Product:
+    """Class representing a product"""
     def __init__(self, name, price, quantity):
         if not name:
             raise ValueError("Product name is required")

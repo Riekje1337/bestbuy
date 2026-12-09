@@ -62,7 +62,7 @@ Please choose a number: ''')
             shopping_cart = make_order(products)
             if shopping_cart and len(shopping_cart) > 0:
                 try:
-                    price = Store.order(best_buy, shopping_cart)
+                    price = Store.order(shopping_cart)
                     print('*******')
                     print(f'Order made! Total payment: ${price}')
                 except ValueError as error:
