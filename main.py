@@ -1,8 +1,8 @@
-import store
 from products import Product
 from store import Store
 
 def print_all_products(products):
+    """Prints all products in order"""
     print('------')
     for idx, product in enumerate(products):
         print(
@@ -11,28 +11,33 @@ def print_all_products(products):
     print('------')
 
 def make_order(products):
+    """Handles user input for order"""
     shopping_list = []
     print('When you want to finish order, enter empty text.')
     while True:
         product_number = input('Which product # do you want? ')
         if product_number == '':
             break
-        else:
-            product_amount = input("What amount do you want? ")
-            if product_amount == '':
-                break
-            else:
-                if (not product_number.isdigit() or
-                        int(product_number) >= len(products) or
-                        not product_amount.isdigit()):
-                    print('Error adding product')
-                    continue
-                shopping_list.append((products[int(product_number) - 1], int(product_amount)))
-                print('Product added to list!')
-                continue
+
+        product_amount = input("What amount do you want? ")
+        if product_amount == '':
+            break
+
+        if (not product_number.isdigit() or
+                int(product_number) >= len(products) or
+                not product_amount.isdigit()):
+            print('Error adding product')
+            continue
+        shopping_list.append((
+            products[int(product_number) - 1],
+            int(product_amount),
+        ))
+        print('Product added to list!')
+        continue
     return shopping_list
 
 def start(best_buy):
+    """Handles program flow"""
     while True:
         action = input('''Store Menu
 -------
@@ -48,22 +53,22 @@ Please choose a number: ''')
             products = best_buy.get_all_products()
             print_all_products(products)
             continue
-        elif action == '2':
+        if action == '2':
             print(f'Total of {best_buy.get_total_quantity()} items in store')
             continue
-        elif action == '3':
+        if action == '3':
             products = best_buy.get_all_products()
             print_all_products(products)
             shopping_cart = make_order(products)
             if shopping_cart and len(shopping_cart) > 0:
                 try:
-                    price = best_buy.order(shopping_cart)
+                    price = Store.order(best_buy, shopping_cart)
                     print('*******')
                     print(f'Order made! Total payment: ${price}')
                 except ValueError as error:
                     print(f'Error while making order! {error}')
             continue
-        elif action == '4':
+        if action == '4':
             break
 
 def main():
